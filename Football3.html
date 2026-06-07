@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pasión Fútbol</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --verde: #00c06a;
+    --verde-oscuro: #007a42;
+    --negro: #0a0a0a;
+    --gris-oscuro: #111111;
+    --gris-medio: #1e1e1e;
+    --gris-claro: #2e2e2e;
+    --texto: #e8e8e0;
+    --texto-muted: #888880;
+    --acento: #f5c842;
+    --rojo: #e03535;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--negro);
+    color: var(--texto);
+    line-height: 1.7;
+    font-size: 16px;
+  }
+
+  /* ── HEADER ── */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(10,10,10,0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid #1e1e1e;
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+  }
+
+  .logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.9rem;
+    letter-spacing: 0.08em;
+    color: #fff;
+  }
+  .logo span { color: var(--verde); }
+
+  nav { display: flex; gap: 0; }
+  nav a {
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--texto-muted);
+    text-decoration: none;
+    padding: 0 0.9rem;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    border-bottom: 2px solid transparent;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  nav a:hover { color: var(--texto); border-bottom-color: var(--verde); }
+
+  /* ── HERO ── */
+  #bienvenida {
+    min-height: 88vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 4rem 2rem 6rem;
+    position: relative;
+    overflow: hidden;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 110%, rgba(0,192,106,0.12) 0%, transparent 70%),
+      var(--negro);
+  }
+
+  .hero-tag {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--verde);
+    border: 1px solid var(--verde-oscuro);
+    padding: 5px 14px;
+    border-radius: 100px;
+    margin-bottom: 1.8rem;
+  }
+
+  #bienvenida h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3.5rem, 10vw, 8rem);
+    line-height: 0.92;
+    letter-spacing: 0.04em;
+    color: #fff;
+    margin-bottom: 1.8rem;
+  }
+  #bienvenida h1 em { color: var(--verde); font-style: normal; }
+
+  #bienvenida p {
+    max-width: 520px;
+    color: var(--texto-muted);
+    font-size: 1.05rem;
+    line-height: 1.8;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 3rem;
+    margin-top: 3.5rem;
+  }
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.4rem;
+    color: var(--verde);
+    letter-spacing: 0.04em;
+    display: block;
+  }
+  .stat-label {
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--texto-muted);
+  }
+
+  /* ── SECCIONES ── */
+  section { padding: 5rem 0; }
+
+  .container {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  .section-label {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--verde);
+    margin-bottom: 0.6rem;
+  }
+
+  h2.section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.2rem, 5vw, 3.6rem);
+    line-height: 1;
+    letter-spacing: 0.04em;
+    color: #fff;
+    margin-bottom: 2.5rem;
+  }
+
+  /* ── ARTÍCULOS / CARDS ── */
+  .card {
+    background: var(--gris-oscuro);
+    border: 1px solid var(--gris-claro);
+    border-radius: 12px;
+    padding: 2rem 2.2rem;
+    margin-bottom: 2rem;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .card:hover { border-color: var(--verde-oscuro); transform: translateY(-2px); }
+
+  .card h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem;
+    letter-spacing: 0.04em;
+    color: #fff;
+    margin-bottom: 1rem;
+  }
+
+  .card p { color: var(--texto-muted); margin-bottom: 0.9rem; line-height: 1.8; }
+  .card p:last-child { margin-bottom: 0; }
+  .card strong { color: var(--acento); font-weight: 500; }
+
+  .tag-list { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1.2rem; }
+  .tag {
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--verde);
+    background: rgba(0,192,106,0.08);
+    border: 1px solid rgba(0,192,106,0.2);
+    padding: 3px 10px;
+    border-radius: 4px;
+  }
+
+  /* ── LÍNEA DIVISORA ── */
+  .divider {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gris-claro), transparent);
+    margin: 1.5rem 0;
+  }
+
+  /* ── GOLES — lista numerada estilizada ── */
+  .goals-list { display: flex; flex-direction: column; gap: 1rem; }
+  .goal-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    background: var(--gris-oscuro);
+    border: 1px solid var(--gris-claro);
+    border-radius: 10px;
+    padding: 1rem 1.4rem;
+    transition: border-color 0.2s;
+  }
+  .goal-item:hover { border-color: var(--verde-oscuro); }
+  .goal-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    line-height: 1;
+    color: var(--gris-claro);
+    min-width: 2.4rem;
+    text-align: right;
+    transition: color 0.2s;
+  }
+  .goal-item:hover .goal-num { color: var(--verde); }
+  .goal-text strong { display: block; color: var(--texto); font-weight: 500; margin-bottom: 0.2rem; }
+  .goal-text span { font-size: 0.9rem; color: var(--texto-muted); }
+
+  /* ── GRID TALENTOS ── */
+  .talent-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1rem;
+  }
+  .talent-card {
+    background: var(--gris-oscuro);
+    border: 1px solid var(--gris-claro);
+    border-radius: 10px;
+    padding: 1.4rem;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .talent-card:hover { border-color: var(--verde-oscuro); transform: translateY(-3px); }
+  .talent-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3rem;
+    line-height: 1;
+    color: var(--gris-claro);
+    margin-bottom: 0.4rem;
+  }
+  .talent-name { font-weight: 500; color: #fff; margin-bottom: 0.3rem; font-size: 1rem; }
+  .talent-club { font-size: 0.8rem; color: var(--verde); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.6rem; }
+  .talent-desc { font-size: 0.88rem; color: var(--texto-muted); line-height: 1.6; }
+
+  /* ── HISTORIA — timeline ── */
+  .timeline { position: relative; padding-left: 2.5rem; }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0.6rem;
+    top: 0.4rem;
+    bottom: 0.4rem;
+    width: 2px;
+    background: linear-gradient(180deg, var(--verde) 0%, var(--gris-claro) 100%);
+  }
+  .tl-item { position: relative; margin-bottom: 2.2rem; }
+  .tl-item::before {
+    content: '';
+    position: absolute;
+    left: -2.1rem;
+    top: 0.45rem;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--verde);
+    border: 2px solid var(--negro);
+    box-shadow: 0 0 0 3px rgba(0,192,106,0.2);
+  }
+  .tl-era {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.3rem;
+    letter-spacing: 0.08em;
+    color: var(--acento);
+    margin-bottom: 0.4rem;
+  }
+  .tl-item p { color: var(--texto-muted); font-size: 0.95rem; line-height: 1.75; }
+
+  /* ── MULTIMEDIA ── */
+  .media-section { background: var(--gris-oscuro); }
+
+  .media-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  @media (max-width: 640px) {
+    .media-grid { grid-template-columns: 1fr; }
+  }
+
+  .media-card {
+    background: var(--negro);
+    border: 1px solid var(--gris-claro);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .media-card-label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.9rem 1.2rem;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--texto-muted);
+    border-bottom: 1px solid var(--gris-claro);
+  }
+  .media-card-label span { color: var(--verde); font-size: 1rem; }
+  .media-card video,
+  .media-card audio {
+    display: block;
+    width: 100%;
+  }
+  .media-card video { max-height: 240px; object-fit: cover; background: #000; }
+  .media-card audio { padding: 1rem; }
+
+  .audio-placeholder {
+    padding: 2rem 1.4rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .audio-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: rgba(0,192,106,0.1);
+    border: 1px solid rgba(0,192,106,0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    flex-shrink: 0;
+  }
+  .audio-info strong { display: block; font-weight: 500; color: var(--texto); font-size: 0.95rem; }
+  .audio-info span { font-size: 0.83rem; color: var(--texto-muted); }
+
+  /* ── FORMULARIO ── */
+  .form-section { background: var(--negro); }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  .form-grid.full { grid-template-columns: 1fr; }
+
+  @media (max-width: 640px) {
+    .form-grid { grid-template-columns: 1fr; }
+  }
+
+  .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+
+  .form-group label {
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--texto-muted);
+  }
+
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    background: var(--gris-oscuro);
+    border: 1px solid var(--gris-claro);
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    color: var(--texto);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .form-group input::placeholder,
+  .form-group textarea::placeholder { color: #555; }
+  .form-group input:focus,
+  .form-group textarea:focus,
+  .form-group select:focus {
+    border-color: var(--verde);
+    box-shadow: 0 0 0 3px rgba(0,192,106,0.1);
+  }
+  .form-group select option { background: var(--gris-oscuro); }
+  .form-group textarea { resize: vertical; min-height: 120px; }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  @media (max-width: 640px) {
+    .form-row { grid-template-columns: 1fr; }
+  }
+
+  .form-spacer { margin-bottom: 1rem; }
+
+  .checkbox-group {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-top: 0.5rem;
+  }
+  .checkbox-group input[type="checkbox"] { accent-color: var(--verde); width: 16px; height: 16px; cursor: pointer; }
+  .checkbox-group label { font-size: 0.88rem; color: var(--texto-muted); cursor: pointer; }
+
+  .btn-submit {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--verde);
+    color: var(--negro);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.85rem 2rem;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    margin-top: 0.5rem;
+  }
+  .btn-submit:hover { background: #00d975; transform: translateY(-1px); }
+  .btn-submit:active { transform: scale(0.98); }
+
+  .form-success {
+    display: none;
+    background: rgba(0,192,106,0.08);
+    border: 1px solid rgba(0,192,106,0.25);
+    border-radius: 10px;
+    padding: 1.2rem 1.5rem;
+    color: var(--verde);
+    font-size: 0.95rem;
+    margin-top: 1rem;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--gris-oscuro);
+    border-top: 1px solid var(--gris-claro);
+    text-align: center;
+    padding: 2rem;
+  }
+  footer p {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem;
+    letter-spacing: 0.1em;
+    color: #fff;
+    margin-bottom: 0.4rem;
+  }
+  footer p span { color: var(--verde); }
+  footer small { font-size: 0.8rem; color: var(--texto-muted); }
+
+  /* ── TÁCTICAS ── */
+  .tactics-intro {
+    max-width: 640px;
+    color: var(--texto-muted);
+    font-size: 1rem;
+    line-height: 1.8;
+    margin-bottom: 2rem;
+  }
+
+  .epoca-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+  .epoca-card {
+    background: var(--gris-oscuro);
+    border: 1px solid var(--gris-claro);
+    border-radius: 10px;
+    padding: 1.5rem;
+    transition: border-color 0.2s;
+  }
+  .epoca-card:hover { border-color: var(--verde-oscuro); }
+  .epoca-year {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1rem;
+    letter-spacing: 0.14em;
+    color: var(--acento);
+    margin-bottom: 0.3rem;
+  }
+  .epoca-card h4 { color: #fff; font-weight: 500; margin-bottom: 0.6rem; }
+  .epoca-card p { font-size: 0.9rem; color: var(--texto-muted); line-height: 1.7; }
+
+  /* RESPONSIVE NAV */
+  @media (max-width: 768px) {
+    nav { display: none; }
+    .hero-stats { gap: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">Pasión <span>Fútbol</span></div>
+  <nav>
+    <a href="#bienvenida">Inicio</a>
+    <a href="#tactica">Táctica</a>
+    <a href="#goles">Goles</a>
+    <a href="#talentos">Talentos</a>
+    <a href="#historia">Historia</a>
+    <a href="#multimedia">Multimedia</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section id="bienvenida" style="padding: 0;">
+  <div class="hero-tag">⚽ El fútbol es pasión</div>
+  <h1>Donde vive<br>la <em>pasión</em><br>del juego</h1>
+  <p>El blog donde compartimos la emoción y el fervor de este hermoso deporte. Análisis tácticos, goles épicos y todo lo que mueve al mundo.</p>
+  <div class="hero-stats">
+    <div class="stat"><span class="stat-num">200+</span><span class="stat-label">Artículos</span></div>
+    <div class="stat"><span class="stat-num">10</span><span class="stat-label">Mejores Goles</span></div>
+    <div class="stat"><span class="stat-num">120+</span><span class="stat-label">Años de Historia</span></div>
+  </div>
+</section>
+
+<!-- SECCIÓN TÁCTICA -->
+<section id="tactica">
+  <div class="container">
+    <div class="section-label">Análisis</div>
+    <h2 class="section-title">La Evolución Táctica<br>del Fútbol Moderno</h2>
+    <p class="tactics-intro">Desde la pirámide de principios del siglo XX hasta el fútbol de posición contemporáneo, las formaciones han transformado radicalmente el juego.</p>
+
+    <div class="epoca-grid">
+      <div class="epoca-card">
+        <div class="epoca-year">Inicios S. XX</div>
+        <h4>Pirámide 2-3-5</h4>
+        <p>Primer sistema táctico amplio. Cinco delanteros y una defensa reactiva. El gol era el único objetivo.</p>
+      </div>
+      <div class="epoca-card">
+        <div class="epoca-year">1920–1950</div>
+        <h4>WM 3-2-2-3</h4>
+        <p>Introducido por Herbert Chapman en el Arsenal. Mayor equilibrio entre defensa y ataque por primera vez.</p>
+      </div>
+      <div class="epoca-card">
+        <div class="epoca-year">1960–1970</div>
+        <h4>Fútbol Total 4-2-4</h4>
+        <p>Brasil y la revolución neerlandesa del Ajax: flexibilidad posicional total, jugadores intercambiables.</p>
+      </div>
+      <div class="epoca-card">
+        <div class="epoca-year">1980–1990</div>
+        <h4>El Estándar 4-4-2</h4>
+        <p>Domina el fútbol inglés y europeo. Equilibrio y compacidad en ambas fases del juego.</p>
+      </div>
+      <div class="epoca-card">
+        <div class="epoca-year">2000–2010</div>
+        <h4>4-3-3 / 4-2-3-1</h4>
+        <p>El Barcelona de Guardiola reinventa la posesión. El 4-2-3-1 ofrece solidez defensiva y flexibilidad ofensiva.</p>
+      </div>
+      <div class="epoca-card">
+        <div class="epoca-year">Hoy</div>
+        <h4>Presión Alta & Posición</h4>
+        <p>Liverpool y City lideran la era del pressing, recuperación inmediata y construcción desde atrás.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Factores Clave de la Evolución</h3>
+      <div class="tag-list">
+        <span class="tag">Reglas</span>
+        <span class="tag">Preparación física</span>
+        <span class="tag">Datos & tecnología</span>
+        <span class="tag">Globalización</span>
+      </div>
+      <p>Los cambios en la regla del fuera de juego, las mejoras en medicina deportiva, el análisis estadístico avanzado y la influencia de escuelas tácticas globales han formado el fútbol contemporáneo.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SECCIÓN GOLES -->
+<section id="goles" style="background: var(--gris-oscuro); padding: 5rem 0;">
+  <div class="container">
+    <div class="section-label">Espectáculo puro</div>
+    <h2 class="section-title">Top 10 Goles<br>de la Temporada</h2>
+    <div class="goals-list">
+      <div class="goal-item"><div class="goal-num">01</div><div class="goal-text"><strong>Lionel Messi — Inter Miami vs. New York City FC</strong><span>Regate a varios defensores y disparo a la escuadra superior derecha desde fuera del área.</span></div></div>
+      <div class="goal-item"><div class="goal-num">02</div><div class="goal-text"><strong>Erling Haaland — Manchester City vs. Borussia Dortmund</strong><span>Volea acrobática espectacular desde el borde del área mostrando técnica y precisión.</span></div></div>
+      <div class="goal-item"><div class="goal-num">03</div><div class="goal-text"><strong>Kylian Mbappé — PSG vs. Olympique de Marsella</strong><span>Jugada individual superando defensores con velocidad y agilidad. Definición perfecta.</span></div></div>
+      <div class="goal-item"><div class="goal-num">04</div><div class="goal-text"><strong>Cristiano Ronaldo — Al Nassr vs. Al Hilal</strong><span>Tiro libre desde 30 metros colocado en la escuadra con maestría.</span></div></div>
+      <div class="goal-item"><div class="goal-num">05</div><div class="goal-text"><strong>Vinícius Jr. — Real Madrid vs. Barcelona</strong><span>Golazo en El Clásico con una serie de regates para evadir a varios defensores.</span></div></div>
+      <div class="goal-item"><div class="goal-num">06</div><div class="goal-text"><strong>Mohamed Salah — Liverpool vs. Manchester United</strong><span>Jugada individual de alta velocidad con tiro colocado al segundo palo.</span></div></div>
+      <div class="goal-item"><div class="goal-num">07</div><div class="goal-text"><strong>Robert Lewandowski — Barcelona vs. Atlético de Madrid</strong><span>Chilena acrobática de gran habilidad tras un centro preciso.</span></div></div>
+      <div class="goal-item"><div class="goal-num">08</div><div class="goal-text"><strong>Son Heung-min — Tottenham vs. Arsenal</strong><span>Recorrió casi todo el campo superando varios jugadores antes de definir con precisión.</span></div></div>
+      <div class="goal-item"><div class="goal-num">09</div><div class="goal-text"><strong>Kevin De Bruyne — Manchester City vs. Liverpool</strong><span>Disparo potente desde fuera del área que se coló en la esquina superior del arco.</span></div></div>
+      <div class="goal-item"><div class="goal-num">10</div><div class="goal-text"><strong>Paulo Dybala — AS Roma vs. Lazio</strong><span>Regate individual y tiro curvado al ángulo superior. Magia pura en el derby romano.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SECCIÓN TALENTOS -->
+<section id="talentos">
+  <div class="container">
+    <div class="section-label">El futuro</div>
+    <h2 class="section-title">Jóvenes Talentos<br>a Seguir</h2>
+    <div class="talent-grid">
+      <div class="talent-card"><div class="talent-num">01</div><div class="talent-name">Pedri</div><div class="talent-club">FC Barcelona · España</div><div class="talent-desc">Visión de juego excepcional y técnica depurada. Comparado con Iniesta.</div></div>
+      <div class="talent-card"><div class="talent-num">02</div><div class="talent-name">Jude Bellingham</div><div class="talent-club">Real Madrid · Inglaterra</div><div class="talent-desc">Madurez y versatilidad al más alto nivel. Influye en ambas fases del juego.</div></div>
+      <div class="talent-card"><div class="talent-num">03</div><div class="talent-name">Ansu Fati</div><div class="talent-club">FC Barcelona · España</div><div class="talent-desc">Olfato goleador excepcional. Rapidez y capacidad de desborde únicas.</div></div>
+      <div class="talent-card"><div class="talent-num">04</div><div class="talent-name">Erling Haaland</div><div class="talent-club">Man. City · Noruega</div><div class="talent-desc">Rompe récords con su físico imponente y su finalización clínica.</div></div>
+      <div class="talent-card"><div class="talent-num">05</div><div class="talent-name">Vinícius Jr.</div><div class="talent-club">Real Madrid · Brasil</div><div class="talent-desc">Velocidad, dribbling y goles importantes. Progresión constante cada temporada.</div></div>
+      <div class="talent-card"><div class="talent-num">06</div><div class="talent-name">Phil Foden</div><div class="talent-club">Man. City · Inglaterra</div><div class="talent-desc">Creatividad y comprensión profunda del juego. La joya de Guardiola.</div></div>
+      <div class="talent-card"><div class="talent-num">07</div><div class="talent-name">Jadon Sancho</div><div class="talent-club">Man. United · Inglaterra</div><div class="talent-desc">Talento natural con regate, visión y capacidad para crear oportunidades.</div></div>
+      <div class="talent-card"><div class="talent-num">08</div><div class="talent-name">Alphonso Davies</div><div class="talent-club">Bayern Munich · Canadá</div><div class="talent-desc">Revolucionó el lateral izquierdo con velocidad asombrosa y doble función.</div></div>
+      <div class="talent-card"><div class="talent-num">09</div><div class="talent-name">E. Camavinga</div><div class="talent-club">Real Madrid · Francia</div><div class="talent-desc">Recuperación, distribución y madurez táctica extraordinaria para su edad.</div></div>
+      <div class="talent-card"><div class="talent-num">10</div><div class="talent-name">Giovanni Reyna</div><div class="talent-club">Dortmund · EE.UU.</div><div class="talent-desc">Creatividad y visión excepcionales. La mayor promesa del fútbol estadounidense.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SECCIÓN HISTORIA -->
+<section id="historia" style="background: var(--gris-oscuro); padding: 5rem 0;">
+  <div class="container">
+    <div class="section-label">Raíces</div>
+    <h2 class="section-title">La Increíble Historia<br>del Fútbol</h2>
+    <div class="timeline">
+      <div class="tl-item"><div class="tl-era">Siglos II–III a.C.</div><p>En China, bajo la dinastía Han, se practicaba el <em>cuju</em>: patear una pelota de cuero hacia una pequeña red. En Grecia y Roma también existían juegos con pelota precursores del fútbol.</p></div>
+      <div class="tl-item"><div class="tl-era">Edad Media</div><p>En Europa se jugaban juegos de pelota rudos entre aldeas sin reglas uniformes. En Inglaterra se usaban vejigas de cerdo como balón con decenas de participantes.</p></div>
+      <div class="tl-item"><div class="tl-era">1863 — El nacimiento moderno</div><p>Se funda la Football Association (FA) en Londres, creando reglas estandarizadas. Este evento es considerado el nacimiento oficial del fútbol moderno.</p></div>
+      <div class="tl-item"><div class="tl-era">Finales del S. XIX</div><p>Marineros y comerciantes británicos exportan el deporte al mundo. Se fundan federaciones nacionales y comienzan las primeras competiciones internacionales.</p></div>
+      <div class="tl-item"><div class="tl-era">1904 — Nace la FIFA</div><p>La Fédération Internationale de Football Association se funda en París. Desde entonces organiza la Copa Mundial, cuya primera edición se celebró en Uruguay en 1930.</p></div>
+      <div class="tl-item"><div class="tl-era">S. XX — Profesionalización</div><p>Surgen las ligas profesionales, los clubes se convierten en entidades comerciales y los jugadores pueden dedicarse al fútbol a tiempo completo, elevando la calidad del juego.</p></div>
+      <div class="tl-item"><div class="tl-era">Hoy — Era global</div><p>Tecnología, medicina deportiva y análisis de datos transforman el juego. El fútbol femenino crece exponencialmente. El deporte une a más de cuatro mil millones de personas.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SECCIÓN MULTIMEDIA -->
+<section id="multimedia" class="media-section">
+  <div class="container">
+    <div class="section-label">Multimedia</div>
+    <h2 class="section-title">Videos & Audio<br>del Deporte Rey</h2>
+    <div class="media-grid">
+
+    <!-- Video 1 -->
+<div class="media-card">
+  <div class="media-card-label"><span>▶</span> Highlights</div>
+  <div style="position:relative; padding-bottom:56.25%; height:0; overflow:hidden;">
+    <iframe
+      src="https://www.youtube.com/embed/8p8fWwvEFgU"
+      title="Highlights de la Semana"
+      frameborder="0"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+      allowfullscreen
+      style="position:absolute; top:0; left:0; width:100%; height:100%; border:0;">
+    </iframe>
+  </div>
+</div>
+
+     <!-- Video 2 -->
+<div class="media-card">
+  <div class="media-card-label"><span>▶</span> Análisis Táctico</div>
+  <div style="position:relative; padding-bottom:56.25%; height:0; overflow:hidden;">
+    <iframe
+      src="https://www.youtube.com/embed/NZXM5rRp5SI"
+      title="Análisis Táctico"
+      frameborder="0"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+      allowfullscreen
+      style="position:absolute; top:0; left:0; width:100%; height:100%; border:0;">
+    </iframe>
+  </div>
+</div>
+
+  <div class="media-card">
+        <div class="media-card-label"><span>🎙</span> Podcast</div>
+        <div class="audio-placeholder">
+          <div class="audio-icon">🎧</div>
+          <div class="audio-info">
+            <strong>¿Está Lista la Selección Mexicana para el Mundial 2026? </strong>
+       
+          </div>
+        </div>
+        <audio controls style="padding: 0 1rem 1rem;">
+          <source src="podcast.mp3" type="audio/mpeg">
+          <source src="podcast.mp3" type="audio/ogg">
+          <p style="padding:0.5rem 1rem 1rem; color:#666; font-size:.9rem;">Tu navegador no soporta audio.</p>
+        </audio>
+      </div>
+
+      <!-- Audio 2 -->
+      <div class="media-card">
+        <div class="media-card-label"><span>🎵</span> Himno del Equipo</div>
+        <div class="audio-placeholder">
+          <div class="audio-icon">🏆</div>
+          <div class="audio-info">
+            <strong>Himno de los Campeones</strong>
+            <span>Champions League anthem · 1:20 min</span>
+          </div>
+        </div>
+        <audio controls style="padding: 0 1rem 1rem;">
+          <source src="Himno.mp3" type="audio/mpeg">
+          <source src="Himno.mp3" type="audio/ogg">
+          <p style="padding:0.5rem 1rem 1rem; color:#666; font-size:.9rem;">Tu navegador no soporta audio.</p>
+        </audio>
+      </div>
+
+
+</section>
+
+<!-- FORMULARIO DE CONTACTO -->
+<section id="contacto" class="form-section" style="padding: 5rem 0 8rem;">
+  <div class="container">
+    <div class="section-label">Comunidad</div>
+    <h2 class="section-title">Únete &<br>Escríbenos</h2>
+
+    <div class="card" style="max-width: 680px;">
+      <h3>Formulario de Contacto</h3>
+      <p style="margin-bottom: 1.5rem;">¿Tienes una opinión, quieres colaborar o simplemente quieres saludarnos? ¡Escríbenos!</p>
+
+      <form id="contactForm" onsubmit="handleSubmit(event)" novalidate>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="nombre">Nombre completo *</label>
+            <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" required>
+          </div>
+          <div class="form-group">
+            <label for="email">Correo electrónico *</label>
+            <input type="email" id="email" name="email" placeholder="tu@email.com" required>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="pais">País</label>
+            <input type="text" id="pais" name="pais" placeholder="México, Argentina...">
+          </div>
+          <div class="form-group">
+            <label for="equipo">Equipo favorito</label>
+            <input type="text" id="equipo" name="equipo" placeholder="Ej. Real Madrid">
+          </div>
+        </div>
+
+        <div class="form-spacer">
+          <div class="form-group">
+            <label for="tema">Tema del mensaje *</label>
+            <select id="tema" name="tema" required>
+              <option value="" disabled selected>Selecciona una categoría</option>
+              <option value="opinion">Opinión sobre un artículo</option>
+              <option value="colaborar">Quiero colaborar</option>
+              <option value="sugerencia">Sugerencia de contenido</option>
+              <option value="error">Reportar un error</option>
+              <option value="otro">Otro</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-spacer">
+          <div class="form-group">
+            <label for="mensaje">Mensaje *</label>
+            <textarea id="mensaje" name="mensaje" placeholder="Escribe tu mensaje aquí..." required></textarea>
+          </div>
+        </div>
+
+        <div class="checkbox-group" style="margin-bottom: 1.2rem;">
+          <input type="checkbox" id="newsletter" name="newsletter">
+          <label for="newsletter">Suscribirme al boletín semanal de Pasión Fútbol</label>
+        </div>
+
+        <div class="checkbox-group" style="margin-bottom: 1.5rem;">
+          <input type="checkbox" id="terminos" name="terminos" required>
+          <label for="terminos">Acepto los <a href="#" style="color:var(--verde);">términos y condiciones</a> *</label>
+        </div>
+
+        <button type="submit" class="btn-submit">
+          ⚽ Enviar mensaje
+        </button>
+      </form>
+
+      <div class="form-success" id="formSuccess">
+        ✅ ¡Mensaje enviado correctamente! Te responderemos pronto. ¡Gracias por ser parte de Pasión Fútbol!
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>Pasión <span>Fútbol</span></p>
+  <small>© 2024 · El blog de los verdaderos fanáticos</small>
+</footer>
+
+<script>
+function handleSubmit(e) {
+  e.preventDefault();
+  const form = document.getElementById('contactForm');
+  const success = document.getElementById('formSuccess');
+  const terminos = document.getElementById('terminos');
+
+  if (!terminos.checked) {
+    terminos.style.outline = '2px solid #e03535';
+    return;
+  }
+
+  form.style.opacity = '0.5';
+  form.style.pointerEvents = 'none';
+
+  setTimeout(() => {
+    form.style.display = 'none';
+    success.style.display = 'block';
+  }, 600);
+}
+
+// Smooth active nav highlight
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('nav a');
+
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(section => {
+    if (window.scrollY >= section.offsetTop - 100) {
+      current = section.getAttribute('id');
+    }
+  });
+  navLinks.forEach(link => {
+    link.style.borderBottomColor = 'transparent';
+    link.style.color = '';
+    if (link.getAttribute('href') === '#' + current) {
+      link.style.borderBottomColor = 'var(--verde)';
+      link.style.color = '#fff';
+    }
+  });
+});
+</script>
+
+</body>
+</html>
